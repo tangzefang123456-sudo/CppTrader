@@ -26,8 +26,10 @@ include(SetCompilerWarnings)
 include(SetPlatformFeatures)
 include(SystemInformation)
 
-# Modules
-add_subdirectory("modules")
+# Modules (only include CppCommon for utility headers)
+# add_subdirectory("modules")
+# Directly include CppCommon headers
+include_directories(SYSTEM "${CMAKE_CURRENT_SOURCE_DIR}/modules/CppCommon/include")
 
 # Link libraries
 list(APPEND LINKLIBS cppcommon)
@@ -77,7 +79,7 @@ if(NOT CPPTRADER_MODULE)
     list(APPEND INSTALL_TARGETS_PDB ${BENCHMARK_TARGET})
   endforeach()
 
-  # Tests
+  # Tests (Catch2)
   file(GLOB TESTS_HEADER_FILES "tests/*.h")
   file(GLOB TESTS_INLINE_FILES "tests/*.inl")
   file(GLOB TESTS_SOURCE_FILES "tests/*.cpp")
